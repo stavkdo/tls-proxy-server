@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "build:demo": "tsc -b && vite build --mode demo --outDir dist --emptyOutDir"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

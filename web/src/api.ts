@@ -88,6 +88,12 @@ export interface Health {
 }
 
 export async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
+  // static demo build (Vercel): no backend, answer from bundled sample data.
+  // The flag is replaced at build time, so normal builds drop this branch.
+  if (import.meta.env.VITE_STATIC_DEMO === "1") {
+    const { demoResponse } = await import("./demo/static");
+    return demoResponse(url) as T;
+  }
   const res = await fetch(url, { headers: { Accept: "application/json" }, signal });
   if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
   return res.json() as Promise<T>;
