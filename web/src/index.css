@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Design tokens: the Mithril palette (Eru brand, brand/theme-compare.html).
+   Graphite and silver carry the brand. One accent, "Mithril steel" (a cool
+   blue-silver), marks actions, focus, the active nav item and post-quantum
+   alike, so safe traffic reads in the brand's accent. See DESIGN.md. */
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", monospace;
+
+  /* Mithril primitives: m0 graphite, m1 graphite, m3 slate, m4 silver */
+  --color-m0: #101216;
+  --color-m1: #23272e;
+  --color-m3: #5f6773;
+  --color-m4: #8d949f;
+
+  --color-canvas: #f4f5f6;
+  --color-surface: #ffffff;
+  --color-sunken: #f0f1f3;
+  --color-sidebar: #f9f9fa;
+  --color-line: #e2e4e8;
+  --color-line-strong: #cdd1d7;
+
+  --color-ink: #101216;
+  --color-ink-2: #474d57;
+  --color-ink-3: #687080;
+
+  /* brand = action, focus, active nav: Mithril steel */
+  --color-brand: #3f5f8f;
+  --color-brand-ink: #24395a;
+  --color-brand-soft: #e7edf5;
+
+  /* posture: steel / gold / crimson / purple / silver, jewel tones on graphite */
+  --color-pqc: #3f5f8f;
+  --color-silver: #8d949f;
+  --color-classical: #c4991f;
+  --color-untrusted: #b0102c;
+  --color-unknown: #8d949f;
+  --color-failed: #7a4fd0;
+
+  --color-crit: #b42318;
+  --color-crit-bg: #fef3f2;
+  --color-crit-line: #fecdca;
+  --color-crit-dot: #e5484d;
+  --color-high: #b93815;
+  --color-high-bg: #fff4ed;
+  --color-high-line: #fbd4b8;
+  --color-high-dot: #f08a3c;
+  --color-med: #935a05;
+  --color-med-bg: #fffaeb;
+  --color-med-line: #fbe5a6;
+  --color-med-dot: #e0a810;
+  --color-low: #4a5567;
+  --color-low-bg: #f2f4f7;
+  --color-low-line: #e3e7ec;
+  --color-low-dot: #98a2b3;
+  --color-ok: #067647;
+  --color-ok-bg: #ecfdf3;
+  --color-ok-line: #abefc6;
+  --color-ok-dot: #17b26a;
+
+  --shadow-panel: 0 1px 2px rgb(16 18 22 / 0.05), 0 1px 1px rgb(16 18 22 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(16 18 22 / 0.22), 0 2px 6px rgb(16 18 22 / 0.07);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body { margin: 0; font-size: 14px; line-height: 1.5; }
+  ::selection { background: #d9e2ef; color: var(--color-m0); }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input::placeholder { color: var(--color-ink-3); }
+  input { caret-color: var(--color-brand); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes shimmer { from { background-position: -240px 0; } to { background-position: 240px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-sunken) 0%, #e6e8eb 40%, var(--color-sunken) 80%);
+  background-size: 480px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+@keyframes sheet-in { from { transform: translateX(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
